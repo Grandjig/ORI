@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build
+.next/
+out/
+build/
+dist/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes
+neo4j_data/
+qdrant_data/
+postgres_data/
+redis_data/
+n8n_data/
+ollama_data/
+
+# Logs
+*.log
+logs/
+
+# Temp
+/tmp/
+*.tmp
+
+# Coverage
+.coverage
+htmlcov/
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Type
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,123 @@
+Yes, exactly. You're describing **continuous ambient ingestion** — the company doesn't actively "upload" anything, the system just watches everything and builds the graph automatically. Let me break down the SOTA way to do this.Yes. Exactly what you're describing. Let me walk through how this works end to end, then show the full architecture.
+
+---
+
+**The core insight first:** you're not "training" a model. Graphiti builds a living knowledge graph — every fact has a timestamp, every entity gets resolved, every relationship gets mapped. When a WhatsApp message arrives mentioning "the Zenith Bank deal," Graphiti knows that's the same deal referenced in an email three months ago, a meeting transcript two weeks ago, and a contract uploaded last year. It connects them automatically.
+
+---
+
+**The capture layer — one tool per source type:**
+
+**n8n handles ~80% of it.** 400+ integrations, self-hosted, runs on your VPS. Gmail via Pub/Sub webhooks (fires the instant an email arrives, not polling), Google Drive file change notifications, Outlook and Teams via Microsoft Graph webhooks, Notion via polling every 5 minutes (Notion has no webhooks yet), Slack Events API, Jira/Linear/Asana webhooks, Google Calendar. One n8n workflow per source, each POSTing to your `/api/v1/ingest/n8n` endpoint.
+
+**WhatsApp Business API** (Meta Cloud API) handles WhatsApp. The moment any message arrives on the business number, Meta fires a webhook. You receive it, ARQ queues it, Graphiti ingests it within seconds. For voice notes: Whisper transcribes them first. Setup requires Meta business verification (2-3 weeks in Nigeria). For the pilot, accept WhatsApp chat exports (.txt via "Export Chat") as a stopgap — Docling parses them and bulk-ingests the history.
+
+**Recall.ai handles meetings** (Zoom, Google Meet, Teams, Webex). It sends a bot that joins as a participant, records, transcribes with speaker labels ("Tunde: we agreed on a 30-day payment term"), and fires a webhook when the meeting ends. You get the full transcript plus who said what. This is SOTA — nothing open-source comes close for reliability across all meeting platforms.
+
+**Whisper (open source, MIT)** handles all audio: WhatsApp voice notes forwarded to the Telegram bot, recorded phone calls, uploaded audio files. Runs on your VPS, no API cost.
+
+---
+
+**What happens automatically when a message arrives:**
+
+```
+WhatsApp message received
+        ↓
+Meta webhook → FastAPI → ARQ queues job (milliseconds)
+        ↓
+Graphiti.add_episode(content, valid_at=message_timestamp)
+        ↓
+Graphiti LLM (DeepSeek V4) runs internally:
+  — Extracts entities: Person, Company, Topic, Amount, Date, Decision
+  — Resolves entities: is "Tunde" = "T. Balogun" from the March email? YES → same node
+  — Creates temporal fact: valid_at=now, invalid_at=null (still true)
+  — Detects contradictions: "payment term is 30 days" conflicts with old fact "payment term is 60 days"
+    → old fact gets invalid_at=now, new fact takes over
+  — Maps relationships: this message → Zenith Bank deal → connects to January email chain
+        ↓
+Neo4j graph updated. Knowledge is live.
+```
+
+The temporal layer is what makes it Palantir-like. A query about something from 18 months ago doesn't get the current answer — it gets what was true *at that time*, and the full history of how it changed.
+
+---
+
+**The meeting flow specifically:**
+
+Recall.ai bot joins → end of meeting → webhook fires with:
+- Full transcript with speaker labels and timestamps
+- "Tunde said at 14:32: we're extending the deadline to June 30"
+
+Your backend receives it → Graphiti ingests it → extracts the decision "deadline extended to June 30" as a temporal fact → links to the existing "Zenith Bank deal" entity → invalidates the old "deadline April 15" fact → connects to Tunde Balogun's entity node.
+
+Three months later: `/query What was decided about the Zenith Bank deadline?` → Graphiti traverses the graph → finds the full timeline → LLM synthesises: "Originally April 15. Extended to June 30 in the meeting on [date]. Tunde Balogun confirmed this."
+
+---
+
+**The SOTA stack for this layer:**
+
+# Ori Continuous Ingestion Architecture
+
+> Shows how knowledge flows from 6 source types through capture tools into the Graphiti brain and out to query interfaces
+
+---
+
+## Sources
+
+| Source | Details |
+|--------|---------|
+| **Gmail** | Outlook |
+| **WhatsApp** | Business API |
+| **Slack** | Teams |
+| **Notion** | Drive · Docs |
+| **Meetings** | Zoom · Meet |
+| **Tickets** | Jira · Files |
+
+↓ *(all sources feed into the Capture layer)*
+
+---
+
+## Capture Layer
+
+| Tool | Role |
+|------|------|
+| **n8n** | webhooks · 400+ integrations |
+| **Recall.ai** | meeting bot · transcript webhook |
+| **Whisper** | audio → text · voice notes |
+| **WA Business** | Meta webhook · real-time |
+
+↓ `structured text + metadata + timestamps`
+
+---
+
+## ARQ Worker
+
+**async job queue · Docling parses documents**
+
+↓ `graphiti.add_episode(content, valid_at)`
+
+---
+
+## Graphiti Brain
+
+*temporal knowledge graph · automatic · no configuration*
+
+| Component | Detail |
+|-----------|--------|
+| **Entity extraction** | Person · Company · Deal · Amount · Date · Decision |
+| **Entity resolution** | "Tunde" = "T. Balogun" = "tunde@acme.com" |
+| **Temporal mapping** | valid_at · invalid_at — facts update, history kept |
+| **Relationship graph** | email → meeting → deal · across sources & time |
+
+> Neo4j stores graph · Qdrant stores vectors · hybrid search at query time
+
+↓
+
+---
+
+## Query Interfaces
+
+| Interface | Detail |
+|-----------|--------|
+| **Telegram bot** | /query anything · WhatsApp Phase 3 |
+| **Dashboard** | graph viewer · upload · query UI |

@@ -1,0 +1,77 @@
+{
+  "name": "Ori - Gmail Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute",
+              "minute": 5
+            }
+          ]
+        },
+        "filters": {
+          "readStatus": "unread"
+        },
+        "options": {
+          "dataPropertyAttachmentsPrefixName": "attachment_"
+        }
+      },
+      "id": "gmail-trigger",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/v1/ingest/n8n",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "tenant_id",
+              "value": "pilot_001"
+            },
+            {
+              "name": "source",
+              "value": "gmail"
+            },
+            {
+              "name": "source_name",
+              "value": "={{$json.subject}}"
+            },
+            {
+              "name": "content",
+              "value": "={{$json.text || $json.snippet}}"
+            },
+            {
+              "name": "webhook_secret",
+              "value": "{{$env.N8N_WEBHOOK_SECRET}}"
+            }
+          ]
+        }
+      },
+      "id": "http-request",
+      "name": "Send to Ori",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send to Ori",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

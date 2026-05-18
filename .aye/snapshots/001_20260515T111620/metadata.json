@@ -1,0 +1,230 @@
+{
+  "timestamp": "20260515T111620",
+  "files": [
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\docker-compose.yml",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\docker-compose.yml"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\.env.example",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\.env.example"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\Makefile",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\Makefile"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\pyproject.toml",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\pyproject.toml"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\.python-version",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\.python-version"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\config.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\config.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\core\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\core\\graphiti_client.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\graphiti_client.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\core\\litellm_client.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\litellm_client.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\core\\mem0_client.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\mem0_client.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\core\\search.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\search.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\ingest\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\ingest\\docling_parser.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\docling_parser.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\ingest\\jobs.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\jobs.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\ingest\\connectors\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\ingest\\connectors\\gmail.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\gmail.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\ingest\\connectors\\drive.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\drive.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\worker.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\worker.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\telegram\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\telegram\\bot.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\bot.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\telegram\\webhook.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\webhook.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\telegram\\formatters.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\formatters.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\api\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\api\\health.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\health.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\api\\ingest.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\ingest.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\api\\query.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\query.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\api\\tenants.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\tenants.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\models\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\models\\tenant.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\tenant.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\models\\document.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\document.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\models\\session.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\session.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\agents\\__init__.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\__init__.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\agents\\research.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\research.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\agents\\comms.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\comms.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\backend\\src\\main.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\main.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\infra\\neo4j\\init.cypher",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\init.cypher"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\infra\\postgres\\init.sql",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\init.sql"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\infra\\nginx\\nginx.conf",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\nginx.conf"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\demo\\seed.py",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\seed.py"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\demo\\sample_docs\\.gitkeep",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\.gitkeep"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\n8n\\workflows\\gmail_sync.json",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\gmail_sync.json"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\n8n\\workflows\\drive_sync.json",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\drive_sync.json"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\package.json",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\package.json"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\tsconfig.json",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\tsconfig.json"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\tailwind.config.js",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\tailwind.config.js"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\postcss.config.js",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\postcss.config.js"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\next.config.js",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\next.config.js"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\globals.css",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\globals.css"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\layout.tsx",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\layout.tsx"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\page.tsx",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\page.tsx"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\(dashboard)\\query\\page.tsx",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\page.tsx"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\(dashboard)\\documents\\page.tsx",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\page.tsx"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\(dashboard)\\knowledge\\page.tsx",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\page.tsx"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\frontend\\src\\app\\api\\query\\route.ts",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\route.ts"
+    },
+    {
+      "original": "C:\\Users\\TOBI\\Desktop\\ORI\\.gitignore",
+      "snapshot": "C:\\Users\\TOBI\\Desktop\\ORI\\.aye\\snapshots\\001_20260515T111620\\.gitignore"
+    }
+  ],
+  "prompt": "implement"
+}
